@@ -1,0 +1,8 @@
+[gd_resource type="Theme" format=3 uid="uid://df2633vsw6lup"]
+
+[ext_resource type="FontFile" uid="uid://coprvymvrq1ti" path="res://assets/fonts/Obenix.ttf" id="1_hwglj"]
+
+[resource]
+resource_name = "MainMenuButton"
+default_font = ExtResource("1_hwglj")
+default_font_size = 80

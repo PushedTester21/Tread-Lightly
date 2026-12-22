@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bwnwoomacssjn"]
 
 [ext_resource type="Script" uid="uid://bfhti2rgcmn3j" path="res://scripts/menus/main_menu.gd" id="1_ovrgc"]
-[ext_resource type="Theme" uid="uid://okygipyq1duy" path="res://assets/themes/MenuButton.tres" id="1_xqga4"]
+[ext_resource type="Theme" uid="uid://df2633vsw6lup" path="res://assets/themes/MainMenuButton.tres" id="2_ovrgc"]
 
 [node name="Main Menu" type="Control" unique_id=614746840]
 layout_mode = 3
@@ -25,12 +25,12 @@ layout_mode = 2
 
 [node name="Play" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1807745547]
 layout_mode = 2
-theme = ExtResource("1_xqga4")
+theme = ExtResource("2_ovrgc")
 text = "Play"
 
 [node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1789723479]
 layout_mode = 2
-theme = ExtResource("1_xqga4")
+theme = ExtResource("2_ovrgc")
 text = "Quit"
 
 [connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

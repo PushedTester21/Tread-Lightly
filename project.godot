@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Tread Lightly"
 config/version="1.0"
-run/main_scene="uid://8ijkfe8i4be7"
+run/main_scene="uid://c35g4ccaiqwj8"
 config/features=PackedStringArray("4.8", "Forward Plus")
 config/icon="res://assets/icon.svg"
 

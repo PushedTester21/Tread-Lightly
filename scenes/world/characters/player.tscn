@@ -1,0 +1,205 @@
+[gd_scene format=3 uid="uid://dxusq4dsibpe1"]
+
+[ext_resource type="Texture2D" uid="uid://ourxey784vjy" path="res://assets/placeholder/Player idle.png" id="1_d51nu"]
+[ext_resource type="Texture2D" uid="uid://d2hgvoox5peim" path="res://assets/placeholder/Player walk down sheet.png" id="2_dm1xx"]
+[ext_resource type="Texture2D" uid="uid://cgluxah73xgrv" path="res://assets/placeholder/player walk left or right sheet.png" id="3_dm1xx"]
+[ext_resource type="Texture2D" uid="uid://bwdadus8d667q" path="res://assets/placeholder/player walk up sheet.png" id="3_pke0h"]
+
+[sub_resource type="GDScript" id="GDScript_dm1xx"]
+script/source = "extends CharacterBody2D
+
+const speed = 300.0
+
+@onready var player = self
+@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+
+var is_jumping = false
+var direction
+
+
+
+func _physics_process(delta: float) -> void:
+	direction = Vector2.ZERO
+	if Input.is_action_pressed(\"Move up\"):
+		direction.y -= 1
+	if Input.is_action_pressed(\"Move down\"):
+		direction.y += 1
+	if Input.is_action_pressed(\"Move left\"):
+		direction.x -= 1
+	if Input.is_action_pressed(\"Move right\"):
+		direction.x += 1
+
+	if !is_jumping:
+		if direction.x > 0:
+			animated_sprite_2d.play(\"walk right\")
+			animated_sprite_2d.flip_h = true
+		elif direction.x < 0:
+			animated_sprite_2d.play(\"walk left\")
+			animated_sprite_2d.flip_h = false
+		elif direction.y > 0:
+			animated_sprite_2d.play(\"walk down\")
+		elif direction.y < 0:
+			animated_sprite_2d.play(\"walk up\")
+		else:
+			animated_sprite_2d.play(\"idle\")
+	velocity = direction.normalized() * speed
+
+	move_and_slide()
+"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ywvd3"]
+atlas = ExtResource("1_d51nu")
+region = Rect2(2, 2, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ycc7x"]
+atlas = ExtResource("1_d51nu")
+region = Rect2(18, 2, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yrpub"]
+atlas = ExtResource("2_dm1xx")
+region = Rect2(2, 1, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ydvod"]
+atlas = ExtResource("2_dm1xx")
+region = Rect2(18, 1, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mkhmv"]
+atlas = ExtResource("2_dm1xx")
+region = Rect2(2, 24, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwhrl"]
+atlas = ExtResource("2_dm1xx")
+region = Rect2(18, 24, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pke0h"]
+atlas = ExtResource("3_dm1xx")
+region = Rect2(2, 1, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ttkj"]
+atlas = ExtResource("3_dm1xx")
+region = Rect2(18, 1, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_42rg0"]
+atlas = ExtResource("3_dm1xx")
+region = Rect2(2, 24, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eap24"]
+atlas = ExtResource("3_dm1xx")
+region = Rect2(18, 24, 12, 19)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xa2q0"]
+atlas = ExtResource("3_pke0h")
+region = Rect2(2, 1, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlthj"]
+atlas = ExtResource("3_pke0h")
+region = Rect2(18, 1, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ehajm"]
+atlas = ExtResource("3_pke0h")
+region = Rect2(2, 24, 12, 20)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kk6cl"]
+atlas = ExtResource("3_pke0h")
+region = Rect2(18, 24, 12, 20)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_3ngmy"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ywvd3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ycc7x")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 3.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yrpub")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ydvod")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mkhmv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwhrl")
+}],
+"loop": 1,
+"name": &"walk down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pke0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ttkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42rg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eap24")
+}],
+"loop": 1,
+"name": &"walk left",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pke0h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ttkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_42rg0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eap24")
+}],
+"loop": 1,
+"name": &"walk right",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xa2q0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mlthj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ehajm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kk6cl")
+}],
+"loop": 1,
+"name": &"walk up",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_d51nu"]
+radius = 12.0
+height = 66.0
+
+[node name="Player" type="CharacterBody2D" unique_id=1307807185]
+z_index = 1
+script = SubResource("GDScript_dm1xx")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=641890285]
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_3ngmy")
+animation = &"walk right"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=131020060]
+shape = SubResource("CapsuleShape2D_d51nu")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2063109717]
+zoom = Vector2(1.25, 1.25)

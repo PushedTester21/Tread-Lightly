@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dudjl20p31xj3"]
+
+[ext_resource type="Theme" uid="uid://df2633vsw6lup" path="res://assets/themes/MainMenuButton.tres" id="1_cpkd4"]
+[ext_resource type="Script" uid="uid://bfhti2rgcmn3j" path="res://scripts/menus/main_menu.gd" id="1_rb2ri"]
+
+[node name="MainMenu" type="Control" unique_id=471258989]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rb2ri")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1620831674]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=2038090726]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="Play" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1822531873]
+layout_mode = 2
+theme = ExtResource("1_cpkd4")
+text = "Play"
+
+[node name="Quit" type="Button" parent="CenterContainer/VBoxContainer" unique_id=85447611]
+layout_mode = 2
+theme = ExtResource("1_cpkd4")
+text = "Quit
+"
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Quit" to="." method="_on_quit_pressed"]

@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bf3lga186a3j2"]
+
+[ext_resource type="Texture2D" uid="uid://ddew7jheh0ke" path="res://assets/placeholder/Lantern.png" id="1_odtti"]
+
+[node name="Lantern" type="Node2D" unique_id=1580244555]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=158010504]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("1_odtti")
